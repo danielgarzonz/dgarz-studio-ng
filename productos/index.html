@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos · dgarz studio</title>
+    <meta name="description" content="Productos propios de dgarz studio: dgarz design y toddih." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!-- @header -->
+
+    <main class="dg-container dg-container-wide">
+      <section class="dg-py-9">
+        <p class="dg-eyebrow dg-rise-in">Productos</p>
+        <h1 class="dg-display dg-text-fluid-md dg-rise-in">Herramientas que<br /><span class="dg-text-muted">nacieron en el estudio.</span></h1>
+        <p class="dg-lead dg-max-w-560 dg-fade-in-up">Construimos productos propios para resolver problemas que encontramos trabajando. Hoy los usan otros equipos.</p>
+      </section>
+
+      <!-- dgarz design -->
+      <section id="dgarz-design" class="dg-pb-9 dg-scroll-mt-9">
+        <div class="dg-relative dg-rounded-xl dg-overflow-hidden dg-aspect-21-9 product-hero dg-reveal">
+          <img src="/img/product-waves.jpg" alt="" class="dg-absolute dg-inset-0 dg-w-full dg-h-full dg-object-cover" />
+          <div class="dg-absolute dg-inset-0 dg-scrim-b"></div>
+          <div class="dg-absolute dg-inset-x-0 dg-bottom-0 dg-p-7 dg-ink-white dg-stack dg-items-start dg-gap-0">
+            <span class="dg-eyebrow dg-text-gray-300">Sistema de diseño · MIT</span>
+            <h2 class="mark mark--xl dg-my-4" aria-label="dgarz design"><span class="mark-main">dgarz</span><span class="mark-sub dg-vertical-up">design</span></h2>
+            <p class="dg-lead dg-text-gray-200 dg-max-w-480 dg-mb-0">Un framework CSS monocromo, sin dependencias, con modo oscuro y Web Components.</p>
+          </div>
+        </div>
+
+        <div class="dg-grid dg-md-grid-cols-2 dg-lg-grid-cols-4 dg-gap-4 dg-mt-4" data-dg-reveal-children>
+          <div class="dg-card dg-card-body dg-feature"><h3 class="dg-feature-title dg-text-lg">Doce grises y un azul</h3><p class="dg-feature-body dg-mb-0">Una paleta corta donde todo combina.</p></div>
+          <div class="dg-card dg-card-body dg-feature"><h3 class="dg-feature-title dg-text-lg">Modo oscuro nativo</h3><p class="dg-feature-body dg-mb-0">Tema y estilo de esquinas con un atributo en &lt;html&gt;.</p></div>
+          <div class="dg-card dg-card-body dg-feature"><h3 class="dg-feature-title dg-text-lg">Capas de cascada</h3><p class="dg-feature-body dg-mb-0">Vive en @layer: tu CSS gana sin !important.</p></div>
+          <div class="dg-card dg-card-body dg-feature"><h3 class="dg-feature-title dg-text-lg">Web Components</h3><p class="dg-feature-body dg-mb-0">&lt;dgarz-button&gt; y &lt;dgarz-input&gt;, hechos con Stencil.</p></div>
+        </div>
+
+        <!-- Demo en vivo -->
+        <div class="brand-band dg-rounded-xl dg-p-7 dg-mt-4 dg-reveal">
+          <div class="dg-grid dg-lg-grid-cols-2 dg-gap-7 dg-items-center">
+            <div class="dg-stack dg-gap-4">
+              <span class="dg-eyebrow dg-text-white">Pruébalo aquí</span>
+              <h3 class="dg-text-fluid-sm dg-tracking-tight dg-leading-tight dg-text-white dg-mb-0">Cambia el estilo<br />con un atributo.</h3>
+              <p class="dg-lead brand-band-muted dg-mb-0">Las mismas clases, otro carácter. Elige las esquinas y el modo: el panel cambia al instante, sin tocar el CSS.</p>
+
+              <div class="dg-stack dg-gap-2 dg-mt-3">
+                <span class="dg-text-sm brand-band-muted">Esquinas</span>
+                <div class="dg-cluster dg-gap-2" role="group" aria-label="Estilo de esquinas">
+                  <button type="button" class="dg-btn dg-btn-glass" data-dg-radius-set="none" data-dg-target="#dg-demo" data-demo-radius>Rectas</button>
+                  <button type="button" class="dg-btn dg-btn-glass is-active" data-dg-radius-set="semi" data-dg-target="#dg-demo" data-demo-radius>Suaves</button>
+                  <button type="button" class="dg-btn dg-btn-glass" data-dg-radius-set="full" data-dg-target="#dg-demo" data-demo-radius>Redondas</button>
+                </div>
+              </div>
+
+              <label class="dg-switch dg-text-white dg-mt-2">
+                <input type="checkbox" data-demo-theme />
+                <span class="dg-switch-track"></span>
+                Modo oscuro
+              </label>
+            </div>
+
+            <div id="dg-demo" class="dg-card dg-shadow-float demo-panel" data-radius="semi" aria-label="Panel de ejemplo hecho con dgarz design">
+              <div class="dg-card-body dg-stack dg-gap-5">
+                <div class="dg-flex dg-justify-between dg-items-center">
+                  <h4 class="dg-card-title dg-mb-0">Nuevo proyecto</h4>
+                  <span class="dg-badge dg-badge-info">Borrador</span>
+                </div>
+                <div class="dg-field">
+                  <label class="dg-label" for="demo-nombre">Nombre</label>
+                  <input class="dg-input" id="demo-nombre" value="Identidad para Café Norte" />
+                </div>
+                <div class="dg-stack dg-gap-2">
+                  <div class="dg-flex dg-justify-between dg-text-sm"><span class="dg-text-muted">Progreso</span><span class="dg-tabular-nums">68%</span></div>
+                  <div class="dg-progress"><div class="dg-progress-bar" style="width: 68%"></div></div>
+                </div>
+                <div class="dg-cluster dg-gap-2">
+                  <span class="dg-chip">Branding</span><span class="dg-chip">Web</span><span class="dg-chip">Logo</span>
+                </div>
+                <label class="dg-check"><input type="checkbox" checked /><span class="dg-check-box"></span>Avisar al cliente</label>
+                <div class="dg-cluster dg-gap-2">
+                  <button type="button" class="dg-btn dg-btn-primary">Guardar</button>
+                  <button type="button" class="dg-btn dg-btn-outline">Vista previa</button>
+                  <button type="button" class="dg-btn dg-btn-ghost">Cancelar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dg-cluster dg-mt-6 dg-reveal">
+          <div class="dg-cluster dg-bg-black dg-ink-white dg-rounded-pill dg-py-2 dg-pl-5 dg-pr-2">
+            <span class="dg-eyebrow dg-text-gray-400 dg-mb-0">Instalar</span>
+            <code class="dg-font-mono">npm install dgarz-design</code>
+            <button type="button" class="dg-btn dg-btn-glass dg-btn-sm" data-copy="npm install dgarz-design">Copiar</button>
+          </div>
+          <a href="https://dgarz-design.vercel.app" target="_blank" rel="noopener" class="dg-btn dg-btn-primary dg-btn-lg">Documentación ↗</a>
+          <a href="https://www.npmjs.com/package/dgarz-design" target="_blank" rel="noopener" class="dg-btn dg-btn-outline dg-btn-lg">npm ↗</a>
+        </div>
+        <p class="dg-text-sm dg-text-muted dg-mt-5">Esta web está construida con dgarz design: navbar, tarjetas, rejilla, marquee, animaciones, formulario y botones.</p>
+      </section>
+
+      <!-- toddih -->
+      <section id="toddih" class="dg-pb-9 dg-scroll-mt-9">
+        <div class="dg-relative dg-rounded-xl dg-overflow-hidden dg-aspect-21-9 product-hero dg-reveal">
+          <img src="/img/work-gradient.jpg" alt="" class="dg-absolute dg-inset-0 dg-w-full dg-h-full dg-object-cover" />
+          <div class="dg-absolute dg-inset-0 dg-scrim-b"></div>
+          <div class="dg-absolute dg-inset-x-0 dg-bottom-0 dg-p-7 dg-ink-white dg-stack dg-items-start dg-gap-0">
+            <span class="dg-eyebrow dg-text-gray-300">Producto</span>
+            <h2 class="dg-text-fluid-lg dg-fw-bold dg-tracking-tighter dg-leading-display dg-my-3">toddih</h2>
+            <p class="dg-lead dg-text-gray-200 dg-max-w-480 dg-mb-0">Producto propio de dgarz studio.</p>
+          </div>
+        </div>
+        <div class="dg-cluster dg-mt-5">
+          <a href="/contacto/" class="dg-btn dg-btn-primary dg-btn-lg">Quiero saber más</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- @footer -->
+  </body>
+</html>
