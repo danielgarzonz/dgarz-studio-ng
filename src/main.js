@@ -1,6 +1,5 @@
 import "dgarz-design/full/min";              // dgarz design CSS
 import { init } from "dgarz-design";        // dgarz design JS: navbar, reveal, FAQ, segmented…
-import "@fontsource-variable/space-grotesk"; // typeface
 import "./style.css";                        // brand layer
 
 const queryAll = (selector) => [...document.querySelectorAll(selector)];
@@ -17,6 +16,27 @@ queryAll(".dg-nav-link").forEach((link) => {
     link.setAttribute("aria-current", "page");
   }
 });
+
+// Menu hides while scrolling down and comes back when scrolling up
+const siteNav = document.querySelector(".site-nav");
+if (siteNav) {
+  let lastY = window.scrollY;
+  let ticking = false;
+  const updateNav = () => {
+    const y = window.scrollY;
+    const menuOpen = siteNav.querySelector(".dg-navbar.is-open");
+    const delta = y - lastY;
+    if (y < 80 || menuOpen || delta < -4) siteNav.classList.remove("is-tucked");
+    else if (delta > 4) siteNav.classList.add("is-tucked");
+    if (Math.abs(delta) > 4) lastY = y;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) requestAnimationFrame(updateNav);
+    ticking = true;
+  }, { passive: true });
+  siteNav.addEventListener("focusin", () => siteNav.classList.remove("is-tucked"));
+}
 
 // Work filters (dg-segmented already marks the active button)
 document.querySelector("[data-filter-group]")?.addEventListener("click", (event) => {
