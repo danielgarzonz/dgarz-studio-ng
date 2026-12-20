@@ -1,78 +1,82 @@
-import "dgarz-design/full/min";              // CSS de dgarz design
-import { init } from "dgarz-design";        // JS de dgarz design: navbar, reveal, FAQ, segmented…
-import "@fontsource-variable/space-grotesk"; // tipografía
-import "./style.css";                        // capa de marca
+import "dgarz-design/full/min";              // dgarz design CSS
+import { init } from "dgarz-design";        // dgarz design JS: navbar, reveal, FAQ, segmented…
+import "@fontsource-variable/space-grotesk"; // typeface
+import "./style.css";                        // brand layer
 
-const $$ = (s) => [...document.querySelectorAll(s)];
+const queryAll = (selector) => [...document.querySelectorAll(selector)];
 
-// Año del footer
-$$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+// Footer year
+queryAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// Enlace activo en la navbar (clase is-active de dgarz design)
-$$(".dg-nav-link").forEach((a) => {
-  const href = a.getAttribute("href");
-  const active = href === "/" ? ["/", "/index.html"].includes(location.pathname) : location.pathname.startsWith(href);
-  if (active) {
-    a.classList.add("is-active");
-    a.setAttribute("aria-current", "page");
+// Active navbar link (dgarz design's is-active class)
+queryAll(".dg-nav-link").forEach((link) => {
+  const href = link.getAttribute("href");
+  const isActive = href === "/" ? ["/", "/index.html"].includes(location.pathname) : location.pathname.startsWith(href);
+  if (isActive) {
+    link.classList.add("is-active");
+    link.setAttribute("aria-current", "page");
   }
 });
 
-// Filtros de Trabajo (el dg-segmented ya marca el botón activo)
-document.querySelector("[data-filter-group]")?.addEventListener("click", (e) => {
-  const f = e.target.closest("button")?.dataset.filter;
-  if (!f) return;
-  $$("[data-cat]").forEach((card) => (card.hidden = f !== "all" && card.dataset.cat !== f));
+// Work filters (dg-segmented already marks the active button)
+document.querySelector("[data-filter-group]")?.addEventListener("click", (event) => {
+  const filter = event.target.closest("button")?.dataset.filter;
+  if (!filter) return;
+  queryAll("[data-category]").forEach((card) => {
+    card.hidden = filter !== "all" && card.dataset.category !== filter;
+  });
 });
 
-// Copiar comando de instalación
-$$("[data-copy]").forEach((b) =>
-  b.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(b.dataset.copy);
-    b.textContent = "Copiado";
-    setTimeout(() => (b.textContent = "Copiar"), 1600);
+// Copy install command
+queryAll("[data-copy]").forEach((button) =>
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.dataset.copy);
+    button.textContent = "Copiado";
+    setTimeout(() => (button.textContent = "Copiar"), 1600);
   })
 );
 
-// Demo de dgarz design (Productos): el framework cambia data-radius del panel;
-// aquí solo se marca el botón elegido y se cambia data-theme con el interruptor.
-const demo = document.getElementById("dg-demo");
-$$("[data-demo-radius]").forEach((b) =>
-  b.addEventListener("click", () => {
-    $$("[data-demo-radius]").forEach((x) => {
-      x.classList.toggle("is-active", x === b);
-      x.setAttribute("aria-pressed", String(x === b));
+// dgarz design live demo (Products): the framework sets the panel's data-radius;
+// here we only mark the chosen button and toggle data-theme with the switch.
+const demoPanel = document.getElementById("dg-demo");
+const radiusButtons = queryAll("[data-demo-radius]");
+radiusButtons.forEach((button) =>
+  button.addEventListener("click", () => {
+    radiusButtons.forEach((other) => {
+      other.classList.toggle("is-active", other === button);
+      other.setAttribute("aria-pressed", String(other === button));
     });
   })
 );
-document.querySelector("[data-demo-theme]")?.addEventListener("change", (e) => {
-  if (e.target.checked) demo.setAttribute("data-theme", "dark");
-  else demo.removeAttribute("data-theme");
+document.querySelector("[data-demo-theme]")?.addEventListener("change", (event) => {
+  if (event.target.checked) demoPanel.setAttribute("data-theme", "dark");
+  else demoPanel.removeAttribute("data-theme");
 });
 
-// Formulario de contacto → abre el correo con el mensaje preparado
-const form = document.querySelector("[data-contact]");
-form?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const status = form.querySelector("[data-form-status]");
-  if (!form.checkValidity()) {
+// Contact form → opens the mail client with the message prefilled
+const contactForm = document.querySelector("[data-contact]");
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const status = contactForm.querySelector("[data-form-status]");
+  if (!contactForm.checkValidity()) {
     status.textContent = "Completa nombre, correo y mensaje.";
-    form.reportValidity();
+    contactForm.reportValidity();
     return;
   }
-  const d = new FormData(form);
-  const servicios = d.getAll("servicio").join(", ") || "Sin especificar";
+  const data = new FormData(contactForm);
+  const services = data.getAll("service").join(", ") || "Sin especificar";
   const body = [
-    `Nombre: ${d.get("nombre")}`,
-    `Correo: ${d.get("email")}`,
-    `Empresa: ${d.get("empresa") || "-"}`,
-    `Servicios: ${servicios}`,
-    `Presupuesto: ${d.get("presupuesto") || "-"}`,
+    `Nombre: ${data.get("name")}`,
+    `Correo: ${data.get("email")}`,
+    `Empresa: ${data.get("company") || "-"}`,
+    `Servicios: ${services}`,
+    `Presupuesto: ${data.get("budget") || "-"}`,
     "",
-    d.get("mensaje"),
+    data.get("message"),
   ].join("\n");
-  location.href = `mailto:hola@dgarz.studio?subject=${encodeURIComponent("Proyecto: " + servicios)}&body=${encodeURIComponent(body)}`;
+  const subject = encodeURIComponent(`Proyecto: ${services}`);
+  location.href = `mailto:hola@dgarz.studio?subject=${subject}&body=${encodeURIComponent(body)}`;
   status.textContent = "Abriendo tu correo…";
 });
 
-init(); // conecta las piezas de dgarz design (se puede llamar varias veces)
+init(); // wires up dgarz design components (safe to call more than once)

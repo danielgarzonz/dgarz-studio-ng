@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 
-// Inserta <!-- @header --> y <!-- @footer --> desde /partials en cada página
+// Injects <!-- @header --> and <!-- @footer --> from /partials into every page
 const partials = () => ({
   name: "partials",
   transformIndexHtml: (html) =>
@@ -11,7 +11,7 @@ const partials = () => ({
     ),
 });
 
-const pages = ["trabajo", "servicios", "productos", "nosotros", "contacto"];
+const pages = ["work", "services", "products", "about", "contact"];
 
 export default defineConfig({
   plugins: [partials()],
@@ -19,7 +19,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        ...Object.fromEntries(pages.map((p) => [p, resolve(__dirname, `${p}/index.html`)])),
+        ...Object.fromEntries(pages.map((page) => [page, resolve(__dirname, `${page}/index.html`)])),
       },
     },
   },
