@@ -1,0 +1,60 @@
+/* =========================================================
+   dgarz studio · capa de marca sobre dgarz design
+   Todo el layout y los componentes vienen de dgarz design
+   (clases dg-*). Aquí solo van los tokens de marca y el logo.
+   ========================================================= */
+
+@view-transition { navigation: auto; }
+
+/* ---- Tokens de marca ---- */
+:root {
+  --dg-font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --dg-font-heading: var(--dg-font-sans);
+  --dg-radius: 22px;
+  --dg-radius-lg: 22px;
+  --dg-radius-xl: 22px;
+  --dg-container: 1320px;
+  --dg-primary: #0b0b0c;
+  --dg-on-primary: #ffffff;
+}
+
+/* ---- Logo dgarz studio: una sola línea ---- */
+.logo { display: inline-flex; align-items: baseline; gap: .22em; line-height: 1; color: var(--dg-text); white-space: nowrap; }
+.logo-main { font-weight: 700; letter-spacing: -.045em; }
+.logo-sub { font-weight: 400; letter-spacing: -.035em; }
+.logo--sm { font-size: 1.5rem; }
+.logo--md { font-size: 2.75rem; }
+.logo--xl { font-size: clamp(3.5rem, 13.5vw, 13rem); letter-spacing: -.01em; }
+
+/* ---- Marca dgarz design: DGARZ + DESIGN vertical (dg-vertical-up)
+        con la base de DESIGN en la línea base de DGARZ ---- */
+.mark { display: inline-flex; align-items: flex-end; line-height: 1; color: inherit; }
+.mark-main { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .72; }
+.mark-sub { font-size: .125em; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1; margin-left: .03em; margin-bottom: .1em; }
+.mark--md { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+.mark--md .mark-sub { font-size: .15em; letter-spacing: .03em; }
+.mark--xl { font-size: clamp(3.5rem, 12vw, 10rem); }
+
+/* ---- Menú: cápsula flotante de cristal (dg-navbar-floating) ---- */
+.site-nav .dg-navbar { max-width: calc(var(--dg-container) - 2rem); margin-inline: auto; }
+.site-nav .dg-nav-link { font-size: var(--dg-text-base); }
+@media (max-width: 640px) {
+  .site-nav .dg-navbar { border-radius: var(--dg-radius); }
+  .site-nav .dg-navbar-nav { flex: none; }
+  .site-nav .dg-navbar.is-open .dg-nav-link { font-size: var(--dg-text-2xl); font-weight: 600; letter-spacing: -.02em; }
+  .site-nav .dg-navbar-actions .dg-btn { width: 100%; justify-content: center; }
+}
+
+/* ---- Zona azul de dgarz design (su azul de marca) + demo en vivo ---- */
+.brand-band { --brand-blue: #3b5fe6; background: radial-gradient(120% 90% at 0% 0%, #5b7cff 0%, var(--brand-blue) 45%, #2440b8 100%); }
+.brand-band-muted { color: rgb(255 255 255 / .78); }
+.brand-band [data-demo-radius] { background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); }
+.brand-band [data-demo-radius]:hover { background: rgb(255 255 255 / .24); }
+.brand-band [data-demo-radius].is-active { background: #fff; color: var(--brand-blue); border-color: #fff; }
+.brand-band .dg-switch .dg-switch-track { background: rgb(255 255 255 / .28); }
+.brand-band .dg-switch input:checked + .dg-switch-track { background: #0b0b0c; }
+.demo-panel { color: var(--dg-text); transition: background-color .4s, color .4s; }
+.demo-panel[data-theme="dark"] { --dg-primary: #ffffff; --dg-on-primary: #0b0b0c; }
+
+/* Hero de producto: en móvil la imagen necesita más alto que 21:9 */
+@media (max-width: 767px) { .product-hero { aspect-ratio: 3 / 4; } }

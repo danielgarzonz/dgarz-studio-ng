@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto · dgarz studio</title>
+    <meta name="description" content="Cuéntanos tu proyecto: identidad, branding, web o web app." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!-- @header -->
+
+    <main class="dg-container dg-container-wide">
+      <section class="dg-py-9">
+        <p class="dg-eyebrow dg-rise-in">Contacto</p>
+        <h1 class="dg-display dg-text-fluid-md dg-rise-in">Hablemos de<br /><span class="dg-text-muted">tu proyecto.</span></h1>
+        <p class="dg-lead dg-fade-in-up">Respondemos en menos de 48 horas laborables.</p>
+      </section>
+
+      <section class="dg-grid dg-lg-grid-cols-3 dg-gap-8 dg-items-start dg-pb-9">
+        <form class="dg-stack dg-gap-5 dg-lg-span-2 dg-fade-in-up" data-contact novalidate>
+          <fieldset class="dg-fieldset dg-p-0 dg-border-0 dg-m-0">
+            <legend class="dg-label dg-mb-3">¿Qué necesitas?</legend>
+            <div class="dg-cluster dg-gap-5">
+              <label class="dg-check"><input type="checkbox" name="servicio" value="Identidad visual" /><span class="dg-check-box"></span>Identidad visual</label>
+              <label class="dg-check"><input type="checkbox" name="servicio" value="Branding" /><span class="dg-check-box"></span>Branding</label>
+              <label class="dg-check"><input type="checkbox" name="servicio" value="Página web" /><span class="dg-check-box"></span>Página web</label>
+              <label class="dg-check"><input type="checkbox" name="servicio" value="Web app" /><span class="dg-check-box"></span>Web app</label>
+              <label class="dg-check"><input type="checkbox" name="servicio" value="Otro" /><span class="dg-check-box"></span>Otro</label>
+            </div>
+          </fieldset>
+
+          <div class="dg-grid dg-md-grid-cols-2 dg-gap-4">
+            <div class="dg-field">
+              <label class="dg-label" for="nombre">Nombre</label>
+              <input class="dg-input dg-input-lg" id="nombre" name="nombre" required autocomplete="name" />
+            </div>
+            <div class="dg-field">
+              <label class="dg-label" for="email">Correo</label>
+              <input class="dg-input dg-input-lg" id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="dg-field">
+              <label class="dg-label" for="empresa">Empresa <span class="dg-label-optional">(opcional)</span></label>
+              <input class="dg-input dg-input-lg" id="empresa" name="empresa" autocomplete="organization" />
+            </div>
+            <div class="dg-field">
+              <label class="dg-label" for="presupuesto">Presupuesto aproximado</label>
+              <select class="dg-select dg-input-lg" id="presupuesto" name="presupuesto">
+                <option value="">Prefiero no decirlo</option>
+                <option>Menos de 1.000 €</option>
+                <option>1.000 – 3.000 €</option>
+                <option>3.000 – 10.000 €</option>
+                <option>Más de 10.000 €</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dg-field">
+            <label class="dg-label" for="mensaje">Cuéntanos más</label>
+            <textarea class="dg-textarea dg-textarea-lg" id="mensaje" name="mensaje" rows="6" required placeholder="Qué quieres crear, para quién y para cuándo."></textarea>
+          </div>
+
+          <div class="dg-cluster">
+            <button type="submit" class="dg-btn dg-btn-primary dg-btn-lg">Enviar mensaje</button>
+            <p class="dg-text-muted dg-mb-0" data-form-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="dg-stack dg-gap-5 dg-lg-sticky dg-top-0 dg-fade-in-up">
+          <figure class="dg-m-0 dg-rounded-xl dg-overflow-hidden dg-aspect-4-3"><img src="/img/contact-hall.jpg" alt="Pasillo del estudio" loading="lazy" class="dg-w-full dg-h-full dg-object-cover" /></figure>
+          <div>
+            <p class="dg-eyebrow">Escríbenos</p>
+            <a href="mailto:hola@dgarz.studio" class="dg-text-2xl dg-fw-semi dg-tracking-tight dg-hover-underline">hola@dgarz.studio</a>
+          </div>
+          <div>
+            <p class="dg-eyebrow">Productos</p>
+            <a href="https://dgarz-design.vercel.app" target="_blank" rel="noopener" class="dg-link">dgarz-design.vercel.app ↗</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- @footer -->
+  </body>
+</html>
