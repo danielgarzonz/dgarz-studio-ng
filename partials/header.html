@@ -1,23 +1,36 @@
+<!-- Splash: black intro on every load and reload; skipped when following a link inside the site. Pure CSS, never blocks clicks -->
+<script>try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.type === "navigate" && document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add("splash-seen"); } catch (e) {}</script>
+<style>
+  /* Splash styles live inline so the black curtain covers the page from the very first paint,
+     even before the main stylesheet arrives (e.g. in the Vite dev server). */
+  .splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0b0b0b; color: #ffffff; pointer-events: none; animation: splash-out .9s cubic-bezier(.22, 1, .36, 1) 1.5s forwards; }
+  .splash-mark { font-family: "Satoshi", system-ui, sans-serif; font-size: clamp(3rem, 11vw, 9rem); font-weight: 900; letter-spacing: -.055em; line-height: .9; white-space: nowrap; animation: splash-in 1s cubic-bezier(.22, 1, .36, 1) .1s both; }
+  .splash-mark sup { font-size: .32em; font-weight: 500; letter-spacing: 0; vertical-align: .95em; margin-left: .3em; }
+  .splash-seen .splash { display: none; }
+  @keyframes splash-in { from { opacity: 0; translate: 0 .3em; } to { opacity: 1; translate: 0 0; } }
+  @keyframes splash-out { to { translate: 0 -100%; visibility: hidden; } }
+  @keyframes splash-fade { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .splash { animation: splash-fade .3s linear .8s forwards; } .splash-mark { animation: none; } }
+</style>
+<div class="splash" aria-hidden="true"><span class="splash-mark">dgarz<sup>studio</sup></span></div>
 <div class="site-nav dg-sticky dg-top-0 dg-z-50">
-  <header class="dg-navbar is-glass">
+  <header class="dg-navbar">
     <a href="/" class="dg-navbar-brand logo logo--sm" aria-label="dgarz studio, inicio">
-      <span class="logo-main">dgarz</span> <span class="logo-sub">studio</span>
+      <span class="logo-main">dgarz</span><span class="logo-sub">studio</span>
     </a>
     <button class="dg-navbar-toggle" type="button" data-dg-navbar-toggle aria-expanded="false" aria-label="Abrir menú">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-dg-navbar-icon d="M4 9h16M4 15h16"/></svg>
     </button>
     <div class="dg-navbar-collapse">
       <div class="dg-navbar-collapse-inner">
-        <nav class="dg-navbar-nav dg-flex-1 dg-justify-center" aria-label="Principal">
+        <nav class="dg-navbar-nav dg-ml-auto" aria-label="Principal">
           <a class="dg-nav-link" href="/">Inicio</a>
           <a class="dg-nav-link" href="/work/">Trabajo</a>
           <a class="dg-nav-link" href="/services/">Servicios</a>
           <a class="dg-nav-link" href="/products/">Productos</a>
           <a class="dg-nav-link" href="/about/">Nosotros</a>
+          <a class="dg-nav-link" href="/contact/">Contacto</a>
         </nav>
-        <div class="dg-navbar-actions">
-          <a href="/contact/" class="dg-btn dg-btn-primary">Contacto</a>
-        </div>
       </div>
     </div>
   </header>

@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nosotros · dgarz studio</title>
-    <meta name="description" content="dgarz studio: estudio de diseño de marca y producto digital." />
+    <meta name="description" content="dgarz studio es un estudio de diseño con más de 5 años creando identidades visuales y webs para negocios locales y pymes. Piensa fuera de la caja." />
+    <meta name="author" content="Daniel Garzon" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&amp;display=swap" />
     <script type="module" src="/src/main.js"></script>
@@ -13,48 +16,95 @@
   <body>
     <!-- @header -->
 
-    <main class="dg-container dg-container-wide">
-      <section class="dg-py-9">
-        <p class="dg-eyebrow dg-rise-in">Nosotros</p>
-        <h1 class="dg-display dg-text-fluid-md dg-rise-in">Menos ruido.<br /><span class="dg-text-muted">Más intención.</span></h1>
+    <main>
+      <!-- Hero: the studio's motto -->
+      <section class="a-section a-center dg-container">
+        <p class="a-eyebrow dg-rise-in">Nosotros</p>
+        <h1 class="a-headline dg-rise-in">Piensa fuera de la caja.</h1>
+        <p class="a-sub dg-fade-in-up">Somos un estudio de diseño con más de 5 años ayudando a negocios a mostrar quiénes son y a diferenciarse de los demás.</p>
       </section>
+      <div class="dg-container dg-container-wide">
+        <div class="product-banner dg-fade-in"><img src="/img/about-office.jpg" alt="Espacio de trabajo del estudio" /></div>
+      </div>
 
-      <figure class="dg-figure dg-rounded-xl dg-overflow-hidden dg-aspect-2-1 dg-m-0 dg-blur-in">
-        <img src="/img/about-office.jpg" alt="Espacio de trabajo luminoso" class="dg-w-full dg-h-full dg-object-cover" />
-      </figure>
-
-      <section class="dg-grid dg-md-grid-cols-3 dg-gap-6 dg-py-9">
-        <p class="dg-eyebrow dg-reveal">El estudio</p>
-        <div class="dg-md-span-2 dg-reveal">
-          <p class="dg-text-fluid-sm dg-fw-semi dg-tracking-tight dg-leading-tight">dgarz studio nace de una idea simple: el buen diseño se nota cuando no estorba.</p>
-          <p class="dg-lead dg-measure">Trabajamos en el punto donde se cruzan marca y tecnología. Diseñamos identidades, creamos webs para clientes y desarrollamos web apps con servicios reales detrás. Además construimos productos propios, como <a class="dg-link" href="/products/#dgarz-design">dgarz design</a> y <a class="dg-link" href="/products/#toddih">toddih</a>. Eso nos obliga a pensar como fabricantes, no solo como diseñadores.</p>
+      <!-- Key facts -->
+      <section class="dg-container dg-container-wide a-section a-section--tight" aria-label="El estudio en cifras">
+        <div class="facts" data-reveal-children>
+          <div class="fact"><span class="fact-value">+5 años</span><span class="fact-label">diseñando marcas y webs</span></div>
+          <div class="fact"><span class="fact-value">Negocios locales</span><span class="fact-label">pequeñas y medianas empresas</span></div>
+          <div class="fact"><span class="fact-value">2 productos</span><span class="fact-label">creados dentro del estudio</span></div>
         </div>
       </section>
 
-      <section class="dg-pb-9">
-        <p class="dg-eyebrow dg-reveal">Lo que nos guía</p>
-        <div class="dg-grid dg-md-grid-cols-2 dg-gap-4" data-dg-reveal-children>
-          <div class="dg-card dg-card-body dg-p-7"><h3 class="dg-text-3xl dg-tracking-tight">Lo esencial</h3><p class="dg-lead dg-mb-0">Quitamos hasta que no sobra nada. Lo que queda tiene una razón.</p></div>
-          <div class="dg-card dg-card-body dg-p-7"><h3 class="dg-text-3xl dg-tracking-tight">Diseño que funciona</h3><p class="dg-lead dg-mb-0">Algo bonito que no se entiende no sirve. Diseñamos para usarse.</p></div>
-          <div class="dg-card dg-card-body dg-p-7"><h3 class="dg-text-3xl dg-tracking-tight">Hecho para durar</h3><p class="dg-lead dg-mb-0">Sistemas que crecen contigo, no piezas que caducan en un año.</p></div>
-          <div class="dg-card dg-card-body dg-p-7"><h3 class="dg-text-3xl dg-tracking-tight">Cerca de ti</h3><p class="dg-lead dg-mb-0">Hablas con quien diseña y programa tu proyecto. Sin intermediarios.</p></div>
+      <!-- Story -->
+      <section class="a-section a-center dg-container" aria-labelledby="about-story">
+        <p class="a-eyebrow reveal">Nuestra historia</p>
+        <h2 id="about-story" class="a-headline a-headline--md reveal">Cada negocio tiene algo que lo hace único.</h2>
+        <p class="a-sub reveal">Desde hace más de 5 años trabajamos con negocios locales y pymes para encontrar eso que los hace distintos y convertirlo en una marca que se reconoce y en una web que genera confianza.</p>
+      </section>
+
+      <!-- What we do -->
+      <section class="a-section a-section--tight dg-container dg-container-wide" aria-labelledby="about-work">
+        <h2 id="about-work" class="a-title a-title--center reveal">Lo que hacemos.</h2>
+        <div class="tiles" data-reveal-children>
+          <a href="/services/#identity" class="tile">
+            <span class="tile-text">
+              <span class="tile-eyebrow">Identidad visual</span>
+              <span class="tile-title">Marcas con personalidad.</span>
+              <span class="tile-sub">Creamos identidades desde cero o renovamos un logo existente para convertirlo en un sistema visual completo.</span>
+              <span class="a-link">Ver servicio</span>
+            </span>
+            <span class="tile-frame"><img src="/img/work-identity.jpg" alt="Muestras de color de una identidad visual" loading="lazy" class="tile-img" /></span>
+          </a>
+          <a href="/services/#web" class="tile">
+            <span class="tile-text">
+              <span class="tile-eyebrow">Webs</span>
+              <span class="tile-title">Webs que dan confianza.</span>
+              <span class="tile-sub">Sitios que muestran tu identidad y ayudan a que tus clientes confíen en ti desde el primer clic.</span>
+              <span class="a-link">Ver servicio</span>
+            </span>
+            <span class="tile-frame"><img src="/img/svc-tablet.jpg" alt="Sitio web en una tableta" loading="lazy" class="tile-img" /></span>
+          </a>
         </div>
       </section>
 
-      <section class="dg-grid dg-grid-cols-2 dg-md-grid-cols-3 dg-gap-4" data-dg-reveal-children>
-        <figure class="dg-m-0 dg-rounded-xl dg-overflow-hidden dg-span-2 dg-md-span-1 dg-md-row-span-2"><img src="/img/about-board.jpg" alt="Planificación en una pizarra" loading="lazy" class="dg-w-full dg-h-full dg-object-cover" /></figure>
-        <figure class="dg-m-0 dg-rounded-xl dg-overflow-hidden dg-aspect-4-3"><img src="/img/about-interior.jpg" alt="Zona de reuniones del estudio" loading="lazy" class="dg-w-full dg-h-full dg-object-cover" /></figure>
-        <figure class="dg-m-0 dg-rounded-xl dg-overflow-hidden dg-aspect-4-3"><img src="/img/svc-sketch.jpg" alt="Bocetos de interfaz a mano" loading="lazy" class="dg-w-full dg-h-full dg-object-cover" /></figure>
-        <figure class="dg-m-0 dg-rounded-xl dg-overflow-hidden dg-aspect-2-1 dg-span-2"><img src="/img/about-team.jpg" alt="Equipo trabajando en una mesa" loading="lazy" class="dg-w-full dg-h-full dg-object-cover" /></figure>
-      </section>
-
-      <section class="dg-grid dg-md-grid-cols-3 dg-gap-6 dg-py-9">
-        <p class="dg-eyebrow dg-reveal">Diseño + código</p>
-        <div class="dg-md-span-2 dg-reveal">
-          <p class="dg-text-fluid-sm dg-fw-semi dg-tracking-tight dg-leading-tight">Diseñamos y programamos en el mismo lugar.</p>
-          <p class="dg-lead dg-measure dg-mb-0">Lo que ves en la propuesta es lo que llega a producción. Sin traducciones entre agencias ni sorpresas al final del proyecto.</p>
+      <!-- Own products -->
+      <section class="a-section a-center dg-container" aria-labelledby="about-products">
+        <p class="a-eyebrow reveal">Productos propios</p>
+        <h2 id="about-products" class="a-headline a-headline--md reveal">Lo que nos hacía falta, lo construimos.</h2>
+        <p class="a-sub reveal">En el camino creamos productos dentro del mismo estudio para resolver necesidades reales. Así nacieron dgarz design y toddih.</p>
+        <div class="a-ctas reveal">
+          <a href="/products/dgarz-design/" class="pill pill--ghost">dgarz design</a>
+          <a href="/products/toddih/" class="pill pill--ghost">toddih</a>
         </div>
       </section>
+
+      <!-- Motto -->
+      <section class="motto" aria-labelledby="about-motto">
+        <div class="dg-container a-center">
+          <p class="a-eyebrow reveal">Nuestro lema</p>
+          <h2 id="about-motto" class="a-headline reveal"><span class="a-line">Sé diferente.</span> <span class="a-line">Sé único.</span> <span class="a-line">Muestra tu personalidad.</span></h2>
+        </div>
+      </section>
+
+      <!-- Values -->
+      <section class="a-section dg-container dg-container-wide" aria-labelledby="about-values">
+        <h2 id="about-values" class="a-title a-title--center reveal">Lo que nos guía.</h2>
+        <div class="steps" data-reveal-children>
+          <div class="step"><h3 class="step-title">Fuera de la caja</h3><p class="step-text">No copiamos lo que hace la competencia. Buscamos la idea que solo funciona para ti.</p></div>
+          <div class="step"><h3 class="step-title">Tu historia primero</h3><p class="step-text">Escuchamos de dónde vienes y a dónde vas antes de dibujar una sola línea.</p></div>
+          <div class="step"><h3 class="step-title">Diseño que funciona</h3><p class="step-text">Una marca bonita que no se entiende no sirve. Diseñamos para usarse.</p></div>
+          <div class="step"><h3 class="step-title">Cerca de ti</h3><p class="step-text">Hablas con quien diseña y programa tu proyecto. Sin intermediarios.</p></div>
+        </div>
+      </section>
+
+      <!-- Leadership -->
+      <section class="a-section a-section--tight a-center dg-container" aria-labelledby="about-lead">
+        <p class="a-eyebrow reveal">Dirección</p>
+        <h2 id="about-lead" class="a-title reveal">Daniel Garzon</h2>
+        <p class="a-sub reveal">CEO de dgarz studio.</p>
+      </section>
+
     </main>
 
     <!-- @footer -->

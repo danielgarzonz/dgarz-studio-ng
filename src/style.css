@@ -8,42 +8,66 @@
 @view-transition { navigation: auto; }
 
 /* ---- Brand tokens ---- */
+:root, [data-theme] {
+  /* Warm off-white paper, near-black ink, square corners, no borders */
+  --dg-paper: #ffffff;
+  --dg-surface: #ffffff;
+  --dg-surface-2: #f5f5f7;
+  --dg-surface-3: #e8e8ed;
+  --dg-card-bg: var(--dg-surface-2);
+  --dg-text: #1c1c1c;
+  --dg-text-muted: #6e6e73;
+  --dg-text-faint: #a1a1a6;
+  --dg-border: transparent;
+  --dg-border-strong: transparent;
+  --dg-field-border: transparent;
+  --dg-field-bg: var(--dg-surface-2);
+  --dg-field-bg-focus: var(--dg-surface-2);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
 :root {
   --dg-font-sans: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
   --dg-font-heading: var(--dg-font-sans);
   --dg-container: 1320px;
-  --dg-primary: #0b0b0c;
+  --dg-primary: #1c1c1c;
   --dg-on-primary: #ffffff;
 }
 
 /* ---- dgarz studio logo: single line ---- */
-.logo { display: inline-flex; align-items: baseline; gap: .22em; line-height: 1; color: var(--dg-text); white-space: nowrap; }
-.logo-main { font-weight: 700; letter-spacing: -.025em; }
-.logo-sub { font-weight: 400; letter-spacing: -.02em; }
+/* Same mark as the splash: heavy "dgarz" with a small raised "studio".
+   --logo-raise is registered as a length so .3em resolves at the logo's size, not the smaller "studio" size. */
+@property --logo-raise { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.logo { --logo-raise: .3em; display: inline-block; line-height: .9; color: var(--dg-text); text-decoration: none; white-space: nowrap; }
+.logo-main { font-weight: 900; letter-spacing: -.055em; }
+.logo-sub { font-size: max(.32em, .6875rem); font-weight: 500; letter-spacing: 0; line-height: 1; vertical-align: var(--logo-raise); margin-left: .3em; }
 .logo--sm { font-size: 1.5rem; }
 .logo--md { font-size: 2.75rem; }
 .logo--xl { font-size: clamp(3.5rem, 13.5vw, 13rem); letter-spacing: -.01em; }
 
 /* ---- dgarz design mark: DGARZ + vertical DESIGN (dg-vertical-up),
         with DESIGN sitting on the DGARZ baseline ---- */
-.mark { display: inline-flex; align-items: flex-end; line-height: 1; color: inherit; }
-.mark-main { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: -.015em; line-height: .72; }
-.mark-sub { font-size: .125em; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1; margin-left: .03em; margin-bottom: .1em; }
-.mark--md { font-size: clamp(2.5rem, 5vw, 3.5rem); }
-.mark--md .mark-sub { font-size: .15em; letter-spacing: .03em; }
-.mark--xl { font-size: clamp(3.5rem, 12vw, 10rem); }
 
-/* ---- Menu: full-width glass bar that hides on scroll down ---- */
-.site-nav { transition: translate .45s var(--ease-apple, ease); }
+/* ---- Menu: plain bar on the page color, small uppercase links,
+        hides while scrolling down ---- */
+.site-nav { transition: translate .45s var(--ease); }
 .site-nav.is-tucked { translate: 0 -100%; }
-.site-nav .dg-navbar { padding-inline: max(var(--dg-space-5), calc((100% - var(--dg-container)) / 2 + var(--dg-space-5))); }
-.site-nav .dg-nav-link { font-size: var(--dg-text-base); }
+.site-nav .dg-navbar { background: var(--dg-paper); padding-block: var(--dg-space-5); padding-inline: max(var(--dg-space-5), calc((100% - var(--dg-container)) / 2 + var(--dg-space-5))); }
+.site-nav .dg-navbar-nav { gap: clamp(1.25rem, 4vw, 3.5rem); }
+.site-nav .dg-nav-link { padding: 0; background: none; font-size: var(--dg-text-sm); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--dg-text); }
+.site-nav .dg-nav-link:hover, .site-nav .dg-nav-link.is-active { background: none; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.site-nav .dg-navbar-brand { transition: opacity .4s var(--ease); }
+/* Mobile: plain hamburger icon, floating panel, blurred page behind it */
 @media (max-width: 640px) {
-  .site-nav .dg-navbar-nav { flex: none; }
-  .site-nav .dg-navbar.is-open .dg-nav-link { font-size: var(--dg-text-2xl); font-weight: 600; letter-spacing: -.02em; }
-  .site-nav .dg-navbar-actions .dg-btn { width: 100%; justify-content: center; }
+  .site-nav .dg-navbar { position: relative; }
+  .site-nav .dg-navbar-toggle { flex-basis: 40px; width: 40px; height: 40px; margin-inline-end: -8px; background: none; color: var(--dg-text); }
+  .site-nav .dg-navbar-toggle svg { width: 24px; height: 24px; }
+  .site-nav .dg-navbar-collapse { position: absolute; top: calc(100% - var(--dg-space-2)); left: var(--dg-space-4); right: var(--dg-space-4); background: var(--dg-paper); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .25); }
+  .site-nav .dg-navbar-nav { flex: none; gap: 0; padding: var(--dg-space-4) var(--dg-space-5) var(--dg-space-5); }
+  .site-nav .dg-navbar.is-open .dg-nav-link { padding-block: .6rem; font-size: var(--dg-text-2xl); text-transform: none; letter-spacing: -.01em; }
+  .site-nav::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgb(244 243 238 / .35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s; }
+  .site-nav:has(.dg-navbar.is-open)::before { opacity: 1; visibility: visible; }
 }
-@media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .site-nav, .site-nav .dg-navbar-brand, .site-nav::before { transition: none; } }
 
 /* ---- dgarz design blue band (its brand blue) + live demo ---- */
 .brand-band { --brand-blue: #3b5fe6; background: radial-gradient(120% 90% at 0% 0%, #5b7cff 0%, var(--brand-blue) 45%, #2440b8 100%); }
@@ -56,117 +80,207 @@
 .demo-panel { color: var(--dg-text); transition: background-color .4s, color .4s; }
 .demo-panel[data-theme="dark"] { --dg-primary: #ffffff; --dg-on-primary: #0b0b0c; }
 
-/* Product hero: on mobile the image needs more height than 21:9 */
-@media (max-width: 767px) { .product-hero { aspect-ratio: 3 / 4; } }
+
 
 /* =========================================================
-   Apple-style layer: no borders, roomy full-width sections,
-   big headlines, tiles, scroll reveal and parallax.
-   Scroll-driven effects need animation-timeline support;
-   other browsers show the page still. Reduced motion turns
-   every effect off.
+   Base layer: no borders, dgarz design's full radius
+   (data-radius="full" on <html>), small uppercase captions, scroll reveal.
    ========================================================= */
-
-:root, [data-theme] {
-  --band-gray: #f5f5f7;
-  --ease-apple: cubic-bezier(.28, .11, .32, 1);
-  /* No borders anywhere: fields are filled instead of outlined */
-  --dg-border: transparent;
-  --dg-border-strong: transparent;
-  --dg-field-border: transparent;
-  --dg-field-bg: var(--band-gray);
-  --dg-field-bg-focus: var(--band-gray);
-}
-
-html { scroll-behavior: smooth; }
 
 .dg-divide-y > * + *, .dg-divide-x > * + * { background-image: none; }
 .dg-navbar-bordered { border: 0; }
 .dg-navbar-shadow { box-shadow: none; }
+.dg-check-box { border-color: transparent; background-color: var(--dg-surface-3); }
 
-/* ---- Sections ---- */
-.section { padding-block: clamp(5rem, 11vw, 10rem); }
-.section--gray { background: var(--band-gray); }
-.section--dark { --dg-text: #f5f5f7; --dg-text-muted: #a1a1a6; background: #000; color: var(--dg-text); }
+/* Captions: "(03)" + short uppercase lines */
+.caption { margin: 0; font-size: .75rem; font-weight: 500; line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--dg-text); }
+.caption-muted { color: var(--dg-text-muted); }
+.more { font-size: var(--dg-text-base); font-weight: 500; text-transform: uppercase; color: var(--dg-text); text-decoration: none; }
+.more:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 
-/* ---- Type ---- */
-.eyebrow { font-size: var(--dg-text-lg); font-weight: 600; color: var(--dg-text-muted); margin: 0 0 .75rem; }
-.headline { max-width: 26ch; font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.12; }
-.headline-lg { max-width: 18ch; margin-bottom: 1.25rem; font-size: clamp(2.25rem, 5.6vw, 4.75rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.04; }
-.link-more { font-size: var(--dg-text-lg); font-weight: 500; color: var(--dg-text); text-decoration: none; }
-.link-more::after { content: "›"; display: inline-block; margin-left: .3em; transition: translate .4s var(--ease-apple); }
-.link-more:hover, .dg-group:hover .link-more { text-decoration: underline; text-underline-offset: .2em; }
-.link-more:hover::after, .dg-group:hover .link-more::after { translate: .25em 0; }
+.section { padding-block: clamp(5rem, 10vw, 9rem); }
 
-/* ---- Tiles ---- */
-.tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--dg-radius-xl); background: var(--band-gray); color: var(--dg-text); text-decoration: none; transition: scale .6s var(--ease-apple); }
-a.tile:hover { scale: 1.012; }
-.tile--white { background: #fff; }
-.tile--pad { padding: clamp(1.75rem, 3.2vw, 3rem); }
-.tile-text { padding: clamp(2rem, 4vw, 3rem) 2rem 1.75rem; text-align: center; }
-.tile-kicker { margin: 0 0 .4rem; font-size: var(--dg-text-sm); font-weight: 600; color: var(--dg-text-muted); }
-.tile-title { margin: 0 0 .75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
-.tile-media { overflow: hidden; margin: auto clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem); border-radius: calc(var(--dg-radius-xl) - 8px); }
-.tile-number { display: block; margin-bottom: clamp(2.5rem, 6vw, 5rem); font-size: var(--dg-text-sm); font-weight: 600; color: var(--dg-text-muted); }
-.tile-step { display: block; margin-bottom: 2.5rem; font-size: 4.5rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--dg-text-faint); }
-.tile--media { position: relative; isolation: isolate; justify-content: flex-end; min-height: clamp(28rem, 46vw, 38rem); color: #fff; }
-.tile--media::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / 0) 65%); }
-.tile-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.tile-overlay { padding: clamp(1.75rem, 3.2vw, 3rem); }
-.tile--media .tile-kicker { color: rgb(255 255 255 / .72); }
+/* Image frames */
+.media { overflow: clip; }
+.media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ---- Hero ---- */
-.hero { padding-top: clamp(3rem, 8vw, 6rem); }
-.hero-media { overflow: hidden; height: clamp(24rem, 72vh, 52rem); }
+/* Scroll reveal (wired in main.js): starts once the element is well inside the screen */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal.is-visible { opacity: 1; transform: none; }
 
-/* ---- Scroll reveal: stronger than dgarz design's default (fade + rise) ---- */
-.dg-reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.1s var(--ease-apple), transform 1.1s var(--ease-apple); }
-.dg-reveal.is-visible { opacity: 1; transform: none; }
-
-/* ---- Scroll-driven effects ---- */
+/* Depth: every image sits inside a frame that clips it and drifts slower than the page as you
+   scroll (parallax), slightly zoomed, so it reads as being behind the frame. Scroll-driven CSS;
+   browsers without it show the image still. */
 @supports (animation-timeline: view()) {
-  /* Hero image opens from a rounded inset card to full width */
-  .hero-media { animation: hero-open linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-  /* Parallax: images drift inside their frame */
-  .hero-media img, .tile-media img, .tile-bg, :is(figure, .dg-overflow-hidden) > img.dg-object-cover {
-    animation: parallax linear both;
+  .media img, .card-img, .tile-img, .tile-shot, .product-banner img, :is(figure, .dg-overflow-hidden) > img.dg-object-cover {
+    animation: depth linear both;
     animation-timeline: view();
   }
-  /* Manifesto lines light up as they cross the viewport */
-  .highlight > span { display: block; animation: highlight linear both; animation-timeline: view(); animation-range: cover 15% cover 42%; }
 }
-@keyframes hero-open {
-  from { clip-path: inset(0 max(1rem, 4vw) round var(--dg-radius-xl)); }
-  to { clip-path: inset(0 0 round 0); }
-}
-@keyframes parallax {
-  from { scale: 1.16; translate: 0 -6%; }
-  to { scale: 1.16; translate: 0 6%; }
-}
-@keyframes highlight {
-  from { color: color-mix(in oklab, var(--dg-text) 22%, transparent); }
-  to { color: var(--dg-text); }
+/* overflow: clip (not hidden) on image frames: hidden makes the frame a scroll container,
+   and view() would then follow the frame's own (never moving) scroll instead of the page's… */
+.dg-overflow-hidden { overflow: clip; }
+/* …and with clip the image's own height could stretch an aspect-ratio frame: keep the ratio */
+.media, .card-screen, .tile-frame, .product-banner { min-height: 0; }
+.card-screen, .tile-frame, .product-banner { position: relative; }
+.card-screen > img, .tile-frame > img, .product-banner > img { position: absolute; inset: 0; }
+@keyframes depth {
+  from { translate: 0 -7%; scale: 1.2; }
+  to { translate: 0 7%; scale: 1.2; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .dg-reveal { opacity: 1; transform: none; transition: none; }
-  .hero-media, .hero-media img, .tile-media img, .tile-bg, :is(figure, .dg-overflow-hidden) > img.dg-object-cover, .highlight > span { animation: none; }
-  .tile, .link-more::after { transition: none; }
-}
-@media print { .dg-reveal { opacity: 1; transform: none; } }
-
-.highlight { font-size: clamp(2rem, 4.6vw, 4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.link-more { white-space: nowrap; }
-/* Checkboxes: filled instead of outlined */
-.dg-check-box { border-color: transparent; background-color: #e8e8ed; }
-
-/* dgarz design's heading tracking is tuned for a grotesque; open it up for Satoshi */
+/* Satoshi: open up dgarz design's tight heading tracking, room for descenders */
 h1, h2, h3, .dg-h1, .dg-h2, .dg-h3 { letter-spacing: -.01em; }
-.dg-display { letter-spacing: -.02em; }
+.dg-display { letter-spacing: -.03em; line-height: 1.06; }
+.dg-display + * { margin-top: var(--dg-space-5); }
 .dg-tracking-tight { letter-spacing: -.01em; }
 .dg-tracking-tighter { letter-spacing: -.02em; }
-/* Satoshi has long descenders: give big titles room above the next line */
-.dg-display { line-height: 1.06; }
-.dg-display + * { margin-top: var(--dg-space-5); }
-.logo--xl { padding-bottom: .12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .media img, .card-img, .tile-img, .tile-shot, .product-banner img, :is(figure, .dg-overflow-hidden) > img.dg-object-cover { animation: none; }
+}
+@media print { .reveal { opacity: 1; transform: none; } }
+
+.more[href^="mailto:"] { text-transform: none; }
+
+/* ---- Home hero: centered logo and phrase ---- */
+:root { --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.hero { padding-top: clamp(3rem, 8vw, 6rem); }
+.hero-logo { margin: 0; padding-bottom: .14em; font-size: clamp(5rem, 21vw, 19rem); }
+.hero-headline { max-width: none; margin: clamp(1.25rem, 2.5vw, 2rem) auto 0; font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.12; text-wrap: balance; }
+.hero-headline-muted { color: var(--dg-text-muted); }
+
+/* ---- Home below the hero: Apple-style sections ----
+   Centered headlines, gray tiles, pill buttons and "↗" links. Corners follow dgarz design's full radius. */
+.a-section { padding-block: clamp(5rem, 10vw, 8.5rem); }
+.a-section--tight { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.a-center { text-align: center; }
+.a-eyebrow { margin: 0 0 .75rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 700; color: var(--dg-text-muted); }
+.a-headline { margin: 0 auto; max-width: 16ch; font-size: clamp(2.6rem, 6.4vw, 5.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; }
+.a-title { margin: 0; font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
+.a-title--center { text-align: center; }
+.a-sub { margin: 1.25rem auto 0; max-width: 38ch; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 400; line-height: 1.35; letter-spacing: -.01em; color: var(--dg-text-muted); }
+.a-sub--center { text-align: center; }
+.a-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2.25rem; }
+.pill { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .7rem 1.4rem; border-radius: 999px; background: var(--dg-text); color: var(--dg-paper); font-size: 1rem; font-weight: 500; text-decoration: none; transition: opacity .25s var(--ease); }
+.pill:hover { opacity: .85; }
+.pill--ghost { background: transparent; color: var(--dg-text); box-shadow: inset 0 0 0 1px var(--dg-text); }
+.pill--ghost:hover { opacity: 1; background: var(--dg-text); color: var(--dg-paper); }
+.a-link { display: inline-flex; align-items: center; gap: .3em; font-size: 1.05rem; font-weight: 500; color: var(--dg-text); text-decoration: none; }
+/* Diagonal arrow (↗) drawn with a mask so it takes the text color */
+.a-link::after { content: ""; flex: none; width: .72em; height: .72em; background: currentColor; -webkit-mask: var(--arrow-ne) center / contain no-repeat; mask: var(--arrow-ne) center / contain no-repeat; transition: translate .3s var(--ease); }
+:root { --arrow-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9 9 3M4 3h5v5'/%3E%3C/svg%3E"); }
+a.a-link:hover, a:hover .a-link { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a.a-link:hover::after, a:hover .a-link::after { translate: .12em -.12em; }
+
+/* Section head with title left and link right */
+.a-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+
+/* Slider: two copies of the list move left together forever; hover or focus pauses it */
+.slider { display: flex; overflow: clip; --slider-gap: clamp(.75rem, 1.4vw, 1.25rem); }
+.slider-track { display: flex; flex: none; gap: var(--slider-gap); margin: 0; padding: 0 var(--slider-gap) 0 0; list-style: none; animation: slide 70s linear infinite; }
+.slider:hover .slider-track, .slider:focus-within .slider-track { animation-play-state: paused; }
+@keyframes slide { to { translate: -100% 0; } }
+/* Cards: device-like dark frame, landscape screen, name in a bar under it (straight, no tilt) */
+.card { flex: none; width: clamp(18rem, 34vw, 31rem); }
+.card-link { display: flex; flex-direction: column; padding: clamp(.45rem, .7vw, .65rem); border-radius: clamp(.7rem, 1vw, 1rem); background: #1c1c1c; color: #fff; text-decoration: none; }
+.card-screen { overflow: clip; aspect-ratio: 16 / 10; border-radius: clamp(.35rem, .5vw, .5rem); background: #2a2a2a; }
+.card-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.card-text { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: clamp(.75rem, 1vw, 1rem) .35rem clamp(.3rem, .5vw, .45rem); }
+.card-title { font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-eyebrow { flex: none; font-size: .8rem; font-weight: 500; color: rgb(255 255 255 / .55); }
+.card-link:focus-visible { outline: 2px solid var(--dg-text); outline-offset: 3px; }
+
+/* Tiles: 2 × 2 grid of gray panels, text centered on top, image below */
+.tiles { display: grid; gap: .75rem; margin-top: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 768px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; min-height: clamp(30rem, 44vw, 36rem); overflow: clip; background: var(--dg-surface-2); color: var(--dg-text); text-align: center; text-decoration: none; }
+.tile-text { position: relative; z-index: 1; display: grid; justify-items: center; gap: .6rem; padding: clamp(2.5rem, 4.5vw, 3.75rem) 1.5rem 0; }
+.tile-title { margin-bottom: .6rem; font-size: clamp(2rem, 3.4vw, 2.85rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
+.tile-sub { max-width: 30ch; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.35; color: var(--dg-text-muted); }
+.tile .a-link { margin-top: .5rem; }
+.tile-frame { display: block; width: 78%; margin-top: auto; aspect-ratio: 16 / 10; overflow: clip; }
+.tile-img, .tile-shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile:focus-visible { outline: 2px solid var(--dg-text); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .tile { min-height: 0; }
+  .tile-frame { width: 86%; margin-top: 2.25rem; }
+}
+
+/* Process steps: four gray cards */
+.steps { display: grid; gap: .75rem; margin-top: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.step { padding: clamp(1.75rem, 2.5vw, 2.25rem); background: var(--dg-surface-2); }
+.step-title { margin: 0 0 .9rem; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; }
+.step-text { margin: 0; line-height: 1.45; color: var(--dg-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slider { overflow-x: auto; }
+  .slider-track { animation: none; }
+  .slider-track[aria-hidden] { display: none; }
+  .a-link::after, .pill { transition: none; }
+}
+
+/* ---- Product pages (/products/dgarz-design/, /products/toddih/) ---- */
+.subnav { display: flex; align-items: baseline; gap: .6rem; padding-top: 1.25rem; font-size: .9rem; }
+.subnav-back { color: var(--dg-text-muted); text-decoration: none; }
+.subnav-back::after { content: "/"; margin-left: .6rem; color: var(--dg-text-faint); }
+.subnav-back:hover { color: var(--dg-text); }
+.subnav-name { font-weight: 500; }
+.product-mark { margin: .25rem 0 0; padding-bottom: .16em; font-size: clamp(4rem, 13vw, 10.5rem); }
+.product-name { margin: .25rem 0 0; font-size: clamp(4rem, 13vw, 10.5rem); font-weight: 900; letter-spacing: -.055em; line-height: .9; padding-bottom: .08em; }
+.product-banner { aspect-ratio: 2400 / 1189; overflow: clip; background: var(--dg-surface-2); }
+.product-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.a-headline--md { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 18ch; }
+.tiles--flush { margin-top: 0; }
+.tile-eyebrow { font-size: .95rem; font-weight: 700; opacity: .7; }
+/* Product tiles: text on top, screenshot of the product pinned to the bottom */
+.tile--product { gap: 2.25rem; }
+.tile-frame--shot { width: 88%; aspect-ratio: 2400 / 1189; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .35); }
+.tile-shot { object-position: top; }
+.tile--plain, .tile--code { min-height: 0; padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem); }
+.tile--plain .a-link { margin-top: .5rem; }
+.tile--code { gap: 1.75rem; }
+.code { width: min(100% - 3rem, 30rem); margin: 0; padding: 1.25rem 1.4rem; overflow-x: auto; background: #1c1c1c; color: #ffffff; text-align: left; font: 400 .85rem/1.6 var(--font-mono); }
+.pill--sm { min-height: 2.25rem; padding: .45rem 1.1rem; font-size: .9rem; cursor: pointer; border: 0; }
+@media (min-width: 1024px) { .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stack-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.stack-list li { padding: .5rem 1.1rem; border-radius: 999px; background: var(--dg-surface-2); font-weight: 500; }
+.a-sub code { font: 500 .85em var(--font-mono); color: var(--dg-text); }
+.a-headline, .a-title, .tile-title, .step-title, .a-line { text-wrap: balance; }
+.a-line { display: block; }
+.a-sub, .tile-sub { text-wrap: pretty; }
+
+/* ---- About page ---- */
+.facts { display: grid; gap: .75rem; }
+@media (min-width: 768px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fact { display: grid; gap: .35rem; padding: clamp(1.75rem, 3vw, 2.5rem); background: var(--dg-surface-2); text-align: center; }
+.fact-value { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.fact-label { color: var(--dg-text-muted); }
+.motto { padding-block: clamp(6rem, 12vw, 10rem); background: var(--dg-text); color: var(--dg-paper); }
+.motto .a-eyebrow { color: rgb(255 255 255 / .6); }
+.motto .a-headline { max-width: none; color: var(--dg-paper); }
+
+/* Breathing room between a title and the paragraph that follows it */
+.a-headline + .a-sub, .a-title + .a-sub, .product-name + .a-sub, .product-mark + .a-sub { margin-top: clamp(1.5rem, 2.4vw, 2.1rem); }
+main :is(h1, h2) + p { margin-top: 1.1rem; }
+main h3 + p { margin-top: .6rem; }
+
+/* Hero: "studio" under "arz". Its right edge lines up with the z and its baseline with the bottom of the g (measured on the glyph ink) */
+.hero-logo { display: inline-grid; justify-items: start; line-height: .9; }
+.hero-logo .logo-main { grid-row: 1; }
+.hero-logo .logo-sub { grid-row: 2; justify-self: end; margin: -.27em -.1em 0 0; font-size: .3em; vertical-align: baseline; line-height: 1; }
+
+/* Strip right under the hero, like a row of screens */
+.showcase { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
+.showcase-more { margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; text-align: center; }
+
+/* dgarz design full radius (data-radius="full"): our own blocks use the same scale */
+.tile, .product-banner, .brand-band { border-radius: var(--dg-radius-xl); }
+.step, .fact, .tile-frame, .card-link { border-radius: var(--dg-radius-lg); }
+.card-screen, .code { border-radius: var(--dg-radius); }
+.tile-frame { border-radius: var(--dg-radius-lg) var(--dg-radius-lg) 0 0; }

@@ -40,3 +40,7 @@ public/        Static assets (favicon, icons, images)
 Pages include the shared header and footer with `<!-- @header -->` and `<!-- @footer -->`. A small Vite plugin in `vite.config.js` replaces these markers at build time.
 
 Layout and components come from dgarz design (`dg-*` classes). Keep `src/style.css` limited to brand-specific styles.
+
+## Deployment
+
+Hosted on Vercel at [www.dgarzstudio.com](https://www.dgarzstudio.com). Pushes to `main` deploy automatically. See [docs/deployment.md](docs/deployment.md) for the domain, DNS and SSL setup.

@@ -26,6 +26,7 @@ if (siteNav) {
     const y = window.scrollY;
     const menuOpen = siteNav.querySelector(".dg-navbar.is-open");
     const delta = y - lastY;
+    siteNav.classList.toggle("is-scrolled", y > 160);
     if (y < 80 || menuOpen || delta < -4) siteNav.classList.remove("is-tucked");
     else if (delta > 4) siteNav.classList.add("is-tucked");
     if (Math.abs(delta) > 4) lastY = y;
@@ -36,6 +37,18 @@ if (siteNav) {
     ticking = true;
   }, { passive: true });
   siteNav.addEventListener("focusin", () => siteNav.classList.remove("is-tucked"));
+
+  // Mobile menu: tapping the blurred backdrop or pressing Escape closes it
+  const toggle = siteNav.querySelector("[data-dg-navbar-toggle]");
+  const closeMenu = () => {
+    if (siteNav.querySelector(".dg-navbar.is-open")) toggle?.click();
+  };
+  siteNav.addEventListener("click", (event) => {
+    if (event.target === siteNav) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
 }
 
 // Work filters (dg-segmented already marks the active button)
@@ -95,8 +108,34 @@ contactForm?.addEventListener("submit", (event) => {
     data.get("message"),
   ].join("\n");
   const subject = encodeURIComponent(`Proyecto: ${services}`);
-  location.href = `mailto:hola@dgarz.studio?subject=${subject}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:contact@dgarzstudio.com?subject=${subject}&body=${encodeURIComponent(body)}`;
   status.textContent = "Abriendo tu correo…";
 });
+
+// Scroll reveal. dgarz design's own reveal fires when the first pixel enters the screen, so the
+// animation was over before you got there. This one waits until the element is 12% inside the
+// screen. Children of [data-reveal-children] reveal one after another.
+queryAll("[data-reveal-children]").forEach((group) => [...group.children].forEach((child) => child.classList.add("reveal")));
+const revealed = queryAll(".reveal");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reducedMotion || !("IntersectionObserver" in window)) {
+  revealed.forEach((el) => el.classList.add("is-visible"));
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, index) => {
+          const el = entry.target;
+          el.style.transitionDelay = `${Math.min(index, 5) * 80}ms`;
+          el.classList.add("is-visible");
+          revealObserver.unobserve(el);
+          setTimeout(() => (el.style.transitionDelay = ""), 1200);
+        });
+    },
+    { rootMargin: "0px 0px -12% 0px" }
+  );
+  revealed.forEach((el) => revealObserver.observe(el));
+}
 
 init(); // wires up dgarz design components (safe to call more than once)

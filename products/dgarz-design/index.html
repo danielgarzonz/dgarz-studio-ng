@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es" data-radius="full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dgarz design · dgarz studio</title>
+    <meta name="description" content="dgarz design es un framework CSS monocromo, sin dependencias, con modo oscuro nativo, capas de cascada y Web Components. Open source, licencia MIT." />
+    <meta name="author" content="Daniel Garzon" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&amp;display=swap" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!-- @header -->
+
+    <main>
+        <nav class="dg-container dg-container-wide subnav" aria-label="Productos">
+          <a href="/products/" class="subnav-back">Productos</a>
+          <span class="subnav-name">dgarz design</span>
+        </nav>
+
+      <!-- Hero -->
+      <section class="a-section a-center dg-container">
+        <p class="a-eyebrow dg-rise-in">Sistema de diseño · Open source</p>
+        <h1 class="logo product-mark dg-rise-in" aria-label="dgarz design"><span class="logo-main">dgarz</span><span class="logo-sub">design</span></h1>
+        <p class="a-sub dg-fade-in-up">Un framework CSS monocromo, sin dependencias, con modo oscuro nativo y capas de cascada. Un CSS y un JS opcional, sin build obligatorio.</p>
+        <div class="a-ctas dg-fade-in-up">
+          <a href="https://dgarz-design.vercel.app" target="_blank" rel="noopener" class="pill">Ver documentación ↗</a>
+          <a href="https://www.npmjs.com/package/dgarz-design" target="_blank" rel="noopener" class="pill pill--ghost">npm ↗</a>
+        </div>
+      </section>
+      <div class="dg-container dg-container-wide">
+        <div class="product-banner dg-fade-in"><img src="/img/dgarz-design_banner.webp" alt="Portada del sitio de dgarz design" width="2400" height="1189" /></div>
+      </div>
+
+      <!-- Why -->
+      <section class="a-section dg-container dg-container-wide" aria-labelledby="dd-why">
+        <h2 id="dd-why" class="a-title a-title--center reveal">Por qué dgarz design.</h2>
+        <p class="a-sub a-sub--center reveal">Pocas decisiones, bien tomadas. Todo combina y nada estorba.</p>
+        <div class="steps steps--3" data-reveal-children>
+          <div class="step"><h3 class="step-title">Doce grises y un azul</h3><p class="step-text">Una paleta corta donde todo combina con todo.</p></div>
+          <div class="step"><h3 class="step-title">Modo oscuro nativo</h3><p class="step-text">El tema y el estilo de esquinas cambian con un atributo en &lt;html&gt;.</p></div>
+          <div class="step"><h3 class="step-title">Capas de cascada</h3><p class="step-text">Vive en @layer, así tu CSS gana sin !important.</p></div>
+          <div class="step"><h3 class="step-title">Prefijo dg-</h3><p class="step-text">Todo lleva el prefijo y convive con cualquier otro CSS.</p></div>
+          <div class="step"><h3 class="step-title">Ligero</h3><p class="step-text">49 KB gzip el CSS completo. El CI falla si se pasa.</p></div>
+          <div class="step"><h3 class="step-title">Web Components</h3><p class="step-text">&lt;dgarz-button&gt; y &lt;dgarz-input&gt;, hechos con Stencil.</p></div>
+        </div>
+      </section>
+
+      <!-- Live demo -->
+      <section class="dg-container dg-container-wide" aria-label="Demo en vivo">
+        <!-- Live demo -->
+        <div class="brand-band dg-p-7 reveal">
+          <div class="dg-grid dg-lg-grid-cols-2 dg-gap-7 dg-items-center">
+            <div class="dg-stack dg-gap-4">
+              <span class="dg-eyebrow dg-text-white">Pruébalo aquí</span>
+              <h3 class="dg-text-fluid-sm dg-tracking-tight dg-leading-tight dg-text-white dg-mb-0">Cambia el estilo<br />con un atributo.</h3>
+              <p class="dg-lead brand-band-muted dg-mb-0">Las mismas clases, otro carácter. Elige las esquinas y el modo, y el panel cambia al instante sin tocar el CSS.</p>
+
+              <div class="dg-stack dg-gap-2 dg-mt-3">
+                <span class="dg-text-sm brand-band-muted">Esquinas</span>
+                <div class="dg-cluster dg-gap-2" role="group" aria-label="Estilo de esquinas">
+                  <button type="button" class="dg-btn dg-btn-glass" data-dg-radius-set="none" data-dg-target="#dg-demo" data-demo-radius>Rectas</button>
+                  <button type="button" class="dg-btn dg-btn-glass is-active" data-dg-radius-set="semi" data-dg-target="#dg-demo" data-demo-radius>Suaves</button>
+                  <button type="button" class="dg-btn dg-btn-glass" data-dg-radius-set="full" data-dg-target="#dg-demo" data-demo-radius>Redondas</button>
+                </div>
+              </div>
+
+              <label class="dg-switch dg-text-white dg-mt-2">
+                <input type="checkbox" data-demo-theme />
+                <span class="dg-switch-track"></span>
+                Modo oscuro
+              </label>
+            </div>
+
+            <div id="dg-demo" class="dg-card dg-shadow-float demo-panel" data-radius="semi" aria-label="Panel de ejemplo hecho con dgarz design">
+              <div class="dg-card-body dg-stack dg-gap-5">
+                <div class="dg-flex dg-justify-between dg-items-center">
+                  <h4 class="dg-card-title dg-mb-0">Nuevo proyecto</h4>
+                  <span class="dg-badge dg-badge-info">Borrador</span>
+                </div>
+                <div class="dg-field">
+                  <label class="dg-label" for="demo-name">Nombre</label>
+                  <input class="dg-input" id="demo-name" value="Identidad para Café Norte" />
+                </div>
+                <div class="dg-stack dg-gap-2">
+                  <div class="dg-flex dg-justify-between dg-text-sm"><span class="dg-text-muted">Progreso</span><span class="dg-tabular-nums">68%</span></div>
+                  <div class="dg-progress"><div class="dg-progress-bar" style="width: 68%"></div></div>
+                </div>
+                <div class="dg-cluster dg-gap-2">
+                  <span class="dg-chip">Branding</span><span class="dg-chip">Web</span><span class="dg-chip">Logo</span>
+                </div>
+                <label class="dg-check"><input type="checkbox" checked /><span class="dg-check-box"></span>Avisar al cliente</label>
+                <div class="dg-cluster dg-gap-2">
+                  <button type="button" class="dg-btn dg-btn-primary">Guardar</button>
+                  <button type="button" class="dg-btn dg-btn-outline">Vista previa</button>
+                  <button type="button" class="dg-btn dg-btn-ghost">Cancelar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Install -->
+      <section class="a-section dg-container dg-container-wide" aria-labelledby="dd-install">
+        <h2 id="dd-install" class="a-title a-title--center reveal">Empieza en un minuto.</h2>
+        <p class="a-sub a-sub--center reveal">Desde un CDN o con npm. Sin configuración.</p>
+        <div class="tiles" data-reveal-children>
+          <div class="tile tile--code">
+            <span class="tile-text">
+              <span class="tile-eyebrow">npm</span>
+              <span class="tile-title">Instala el paquete</span>
+            </span>
+            <pre class="code"><code>npm install dgarz-design
+
+import "dgarz-design/full/min";
+import "dgarz-design";</code></pre>
+            <button type="button" class="pill pill--ghost pill--sm" data-copy="npm install dgarz-design">Copiar comando</button>
+          </div>
+          <div class="tile tile--code">
+            <span class="tile-text">
+              <span class="tile-eyebrow">CDN</span>
+              <span class="tile-title">O enlázalo directo</span>
+            </span>
+            <pre class="code"><code>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/
+  dgarz-design@1/dist/dgarz.full.min.css"&gt;
+
+&lt;button class="dg-btn"&gt;Guardar&lt;/button&gt;</code></pre>
+            <a href="https://dgarz-design.vercel.app" target="_blank" rel="noopener" class="a-link">Guía de instalación</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frameworks -->
+      <section class="a-section a-section--tight a-center dg-container" aria-labelledby="dd-stack">
+        <p class="a-eyebrow reveal">Compatible</p>
+        <h2 id="dd-stack" class="a-title reveal">Las mismas clases en cualquier stack.</h2>
+        <p class="a-sub reveal">En React, Vue o Angular llama a <code>init()</code> después de pintar. En el servidor (Next.js, Nuxt o Astro) no hace nada y se activa en el navegador.</p>
+        <ul class="stack-list reveal" aria-label="Frameworks compatibles">
+          <li>HTML</li><li>React</li><li>Vue</li><li>Angular</li><li>Next.js</li><li>Nuxt</li><li>Astro</li>
+        </ul>
+      </section>
+
+      <!-- Proof + license -->
+      <section class="a-section dg-container dg-container-wide" aria-labelledby="dd-proof">
+        <div class="tiles tiles--flush" data-reveal-children>
+          <div class="tile tile--plain">
+            <span class="tile-text">
+              <span class="tile-eyebrow">Hecho en casa</span>
+              <span id="dd-proof" class="tile-title">Esta web usa dgarz design.</span>
+              <span class="tile-sub">Navbar, rejilla, animaciones, formulario y botones de dgarz studio salen del mismo framework.</span>
+            </span>
+          </div>
+          <div class="tile tile--plain">
+            <span class="tile-text">
+              <span class="tile-eyebrow">Licencia</span>
+              <span class="tile-title">Open source, MIT.</span>
+              <span class="tile-sub">Úsalo en proyectos personales y comerciales. Cada versión trae sus cambios y cómo migrar.</span>
+              <a href="https://dgarz-design.vercel.app/getting-started/changelog" target="_blank" rel="noopener" class="a-link">Ver cambios</a>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @footer -->
+  </body>
+</html>

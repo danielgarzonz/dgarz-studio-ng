@@ -11,7 +11,7 @@ const partials = () => ({
     ),
 });
 
-const pages = ["work", "services", "products", "about", "contact"];
+const pages = ["work", "services", "products", "products/dgarz-design", "products/toddih", "about", "contact"];
 
 export default defineConfig({
   plugins: [partials()],
